@@ -5,6 +5,27 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
+// SeeMyLevel Logo Component
+function Logo() {
+    return (
+        <div className="flex items-center gap-3">
+            {/* Ascending bars icon */}
+            <svg width="40" height="35" viewBox="0 0 32 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="18" width="6" height="10" rx="2" fill="#F8C8D0" />
+                <rect x="9" y="12" width="6" height="16" rx="2" fill="#E85D75" opacity="0.7" />
+                <rect x="18" y="6" width="6" height="22" rx="2" fill="#E85D75" opacity="0.85" />
+                <rect x="27" y="0" width="6" height="28" rx="2" fill="#E85D75" />
+            </svg>
+            {/* Brand text */}
+            <span className="text-2xl font-bold tracking-tight">
+                <span className="text-white">See</span>
+                <span className="text-[#E85D75] italic">My</span>
+                <span className="text-white">Level</span>
+            </span>
+        </div>
+    );
+}
+
 export default function LoginPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -46,19 +67,15 @@ export default function LoginPage() {
             {/* Login Card */}
             <div className="w-full max-w-md glass-card rounded-3xl p-8">
                 {/* Logo */}
-                <div className="flex items-center justify-center gap-2 mb-8">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 
-                      flex items-center justify-center">
-                        <span className="text-lg font-bold text-white">T</span>
-                    </div>
-                    <span className="text-2xl font-bold text-white">TrueLevel</span>
+                <div className="flex items-center justify-center mb-8">
+                    <Logo />
                 </div>
 
                 <h1 className="text-2xl font-bold text-white text-center mb-2">
                     Welcome back
                 </h1>
                 <p className="text-white/50 text-center mb-8">
-                    Sign in to track your language progress
+                    Sign in to see your language levels
                 </p>
 
                 {/* Error message */}

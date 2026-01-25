@@ -1,12 +1,12 @@
 'use client';
 
 // =============================================
-// TrueLevel - Profile Page with Language Badges
+// SeeMyLevel - Profile Page with Language Badges
 // =============================================
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Plus, Share2, Trophy } from 'lucide-react';
+import { ArrowLeft, Plus, Share2, Trophy, Sparkles } from 'lucide-react';
 import type { CEFRLevel } from '@/types';
 
 // Language data
@@ -25,13 +25,13 @@ const LANGUAGES: Record<string, { name: string; flag: string }> = {
     nl: { name: 'Dutch', flag: '🇳🇱' },
 };
 
-// CEFR Level styling
+// CEFR Level styling - Rose theme
 const LEVEL_STYLES: Record<CEFRLevel, { gradient: string; glow: string; bg: string }> = {
     A1: { gradient: 'from-red-500 to-orange-500', glow: 'shadow-red-500/30', bg: 'bg-red-500' },
     A2: { gradient: 'from-orange-500 to-amber-500', glow: 'shadow-orange-500/30', bg: 'bg-orange-500' },
     B1: { gradient: 'from-amber-500 to-yellow-500', glow: 'shadow-amber-500/30', bg: 'bg-yellow-500' },
-    B2: { gradient: 'from-green-500 to-emerald-500', glow: 'shadow-green-500/30', bg: 'bg-green-500' },
-    C1: { gradient: 'from-blue-500 to-indigo-500', glow: 'shadow-blue-500/30', bg: 'bg-blue-500' },
+    B2: { gradient: 'from-[#E85D75] to-[#F8C8D0]', glow: 'shadow-[#E85D75]/30', bg: 'bg-[#E85D75]' },
+    C1: { gradient: 'from-[#F8C8D0] to-[#E85D75]', glow: 'shadow-[#F8C8D0]/30', bg: 'bg-[#F8C8D0]' },
     C2: { gradient: 'from-purple-500 to-violet-500', glow: 'shadow-purple-500/30', bg: 'bg-purple-500' },
 };
 
@@ -55,6 +55,27 @@ interface Badges {
     [languageCode: string]: Badge;
 }
 
+// SeeMyLevel Logo Component
+function Logo() {
+    return (
+        <div className="flex items-center gap-2">
+            {/* Ascending bars icon */}
+            <svg width="24" height="21" viewBox="0 0 32 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="18" width="6" height="10" rx="2" fill="#F8C8D0" />
+                <rect x="9" y="12" width="6" height="16" rx="2" fill="#E85D75" opacity="0.7" />
+                <rect x="18" y="6" width="6" height="22" rx="2" fill="#E85D75" opacity="0.85" />
+                <rect x="27" y="0" width="6" height="28" rx="2" fill="#E85D75" />
+            </svg>
+            {/* Brand text */}
+            <span className="text-lg font-bold tracking-tight">
+                <span className="text-white">See</span>
+                <span className="text-[#E85D75] italic">My</span>
+                <span className="text-white">Level</span>
+            </span>
+        </div>
+    );
+}
+
 // Badge Component
 function LanguageBadge({
     languageCode,
@@ -74,8 +95,8 @@ function LanguageBadge({
     return (
         <div className={`
       relative overflow-hidden rounded-2xl p-6
-      bg-gradient-to-br from-slate-800/80 to-slate-900/80
-      border border-white/10 backdrop-blur-sm
+      bg-gradient-to-br from-[#2D1F24]/80 to-[#0F0A0C]/80
+      border border-[#E85D75]/10 backdrop-blur-sm
       hover:scale-105 transition-transform duration-300
       shadow-lg ${styles.glow}
     `}>
@@ -120,22 +141,23 @@ function LanguageBadge({
 function EmptyState() {
     return (
         <div className="text-center py-16">
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-white/5 flex items-center justify-center">
-                <Trophy className="w-12 h-12 text-white/20" />
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-[#E85D75]/10 flex items-center justify-center">
+                <Trophy className="w-12 h-12 text-[#E85D75]/40" />
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">No badges yet</h3>
             <p className="text-white/40 mb-8 max-w-sm mx-auto">
-                Complete your first language assessment to earn a badge and show off your skills!
+                Complete your first assessment to earn a badge and prove your skills! 💅
             </p>
             <Link
                 href="/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full
-                 bg-gradient-to-r from-emerald-500 to-emerald-600
-                 hover:from-emerald-400 hover:to-emerald-500
-                 text-white font-semibold transition-all"
+                 bg-gradient-to-r from-[#E85D75] to-[#D64A62]
+                 hover:from-[#F06A82] hover:to-[#E85D75]
+                 text-white font-semibold transition-all
+                 shadow-[0_0_20px_rgba(232,93,117,0.3)]"
             >
-                <Plus className="w-4 h-4" />
-                Take an Assessment
+                <Sparkles className="w-4 h-4" />
+                Prove Your Level
             </Link>
         </div>
     );
@@ -147,11 +169,16 @@ export default function ProfilePage() {
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
-        // Load badges from localStorage
-        const saved = localStorage.getItem('truelevel_badges');
+        // Load badges from localStorage (check both old and new key for migration)
+        const saved = localStorage.getItem('seemylevel_badges') || localStorage.getItem('truelevel_badges');
         if (saved) {
             try {
-                setBadges(JSON.parse(saved));
+                const parsed = JSON.parse(saved);
+                setBadges(parsed);
+                // Migrate old key to new key
+                if (!localStorage.getItem('seemylevel_badges') && localStorage.getItem('truelevel_badges')) {
+                    localStorage.setItem('seemylevel_badges', saved);
+                }
             } catch (e) {
                 console.error('Failed to parse badges:', e);
             }
@@ -180,7 +207,7 @@ export default function ProfilePage() {
     return (
         <div className="min-h-screen">
             {/* Header */}
-            <header className="py-6 px-8 border-b border-white/10">
+            <header className="py-6 px-8 border-b border-[#E85D75]/10">
                 <nav className="max-w-4xl mx-auto flex items-center justify-between">
                     <Link
                         href="/"
@@ -190,42 +217,38 @@ export default function ProfilePage() {
                         <span>Back</span>
                     </Link>
 
-                    <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 
-                          flex items-center justify-center">
-                            <span className="text-xs font-bold text-white">T</span>
-                        </div>
-                        <span className="text-lg font-bold text-white">TrueLevel</span>
-                    </div>
+                    <Logo />
                 </nav>
             </header>
 
             <main className="max-w-4xl mx-auto px-6 py-12">
                 {/* Profile Header */}
                 <div className="text-center mb-12">
-                    <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-slate-700 to-slate-600 
-                        flex items-center justify-center ring-4 ring-white/10">
-                        <span className="text-4xl font-bold text-white/80">👤</span>
+                    <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#2D1F24] to-[#0F0A0C] 
+                        flex items-center justify-center ring-4 ring-[#E85D75]/20">
+                        <span className="text-4xl">👩‍💼</span>
                     </div>
-                    <h1 className="text-3xl font-bold text-white mb-2">My Profile</h1>
-                    <p className="text-white/50">Your language journey</p>
+                    <h1 className="text-3xl font-bold text-white mb-2">
+                        <span className="text-[#E85D75] italic">My</span> Profile
+                    </h1>
+                    <p className="text-white/50">Your language achievements</p>
                 </div>
 
                 {/* Stats */}
                 {badgeCount > 0 && (
                     <div className="grid grid-cols-3 gap-4 mb-12">
-                        <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                            <div className="text-3xl font-bold text-white mb-1">{badgeCount}</div>
+                        <div className="text-center p-4 rounded-xl bg-[#E85D75]/5 border border-[#E85D75]/10">
+                            <div className="text-3xl font-bold text-[#F8C8D0] mb-1">{badgeCount}</div>
                             <div className="text-sm text-white/40">Languages</div>
                         </div>
-                        <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                            <div className="text-3xl font-bold text-white mb-1">
+                        <div className="text-center p-4 rounded-xl bg-[#E85D75]/5 border border-[#E85D75]/10">
+                            <div className="text-3xl font-bold text-[#F8C8D0] mb-1">
                                 {highestLevel?.level || '-'}
                             </div>
                             <div className="text-sm text-white/40">Highest Level</div>
                         </div>
-                        <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                            <div className="text-3xl font-bold text-white mb-1">
+                        <div className="text-center p-4 rounded-xl bg-[#E85D75]/5 border border-[#E85D75]/10">
+                            <div className="text-3xl font-bold text-[#F8C8D0] mb-1">
                                 {averageLevel > 0 ? (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][Math.round(averageLevel) - 1] || '-') : '-'}
                             </div>
                             <div className="text-sm text-white/40">Average Level</div>
@@ -236,13 +259,13 @@ export default function ProfilePage() {
                 {/* Badges Section */}
                 <div className="mb-8 flex items-center justify-between">
                     <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                        <Trophy className="w-5 h-5 text-amber-400" />
+                        <Trophy className="w-5 h-5 text-[#E85D75]" />
                         My Badges
                     </h2>
                     {badgeCount > 0 && (
                         <Link
                             href="/"
-                            className="flex items-center gap-1 text-sm text-emerald-400 hover:text-emerald-300"
+                            className="flex items-center gap-1 text-sm text-[#E85D75] hover:text-[#F8C8D0]"
                         >
                             <Plus className="w-4 h-4" />
                             Add Language
@@ -253,7 +276,7 @@ export default function ProfilePage() {
                 {/* Loading State */}
                 {!isLoaded && (
                     <div className="text-center py-12">
-                        <div className="w-8 h-8 border-2 border-white/20 border-t-emerald-500 rounded-full animate-spin mx-auto" />
+                        <div className="w-8 h-8 border-2 border-white/20 border-t-[#E85D75] rounded-full animate-spin mx-auto" />
                     </div>
                 )}
 
@@ -270,8 +293,8 @@ export default function ProfilePage() {
                         <Link
                             href="/"
                             className="flex flex-col items-center justify-center p-6 rounded-2xl
-                       border-2 border-dashed border-white/10 hover:border-white/30
-                       text-white/30 hover:text-white/60 transition-colors
+                       border-2 border-dashed border-[#E85D75]/20 hover:border-[#E85D75]/50
+                       text-white/30 hover:text-[#F8C8D0] transition-colors
                        min-h-[180px]"
                         >
                             <Plus className="w-8 h-8 mb-2" />
@@ -287,10 +310,11 @@ export default function ProfilePage() {
                             onClick={() => {
                                 // In production: generate shareable link
                                 navigator.clipboard.writeText(window.location.href);
-                                alert('Profile link copied to clipboard!');
+                                alert('Profile link copied! 💅');
                             }}
                             className="inline-flex items-center gap-2 px-6 py-3 rounded-full
-                       bg-white/10 hover:bg-white/20 text-white transition-colors"
+                       bg-[#E85D75]/20 hover:bg-[#E85D75]/30 border border-[#E85D75]/30
+                       text-[#F8C8D0] transition-colors"
                         >
                             <Share2 className="w-4 h-4" />
                             Share Profile

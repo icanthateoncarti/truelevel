@@ -1,8 +1,8 @@
 'use client';
 
 // =============================================
-// TrueLevel - Language Selector Component
-// Grid of language flags
+// SeeMyLevel - Language Selector Component
+// Grid of language flags with rose theme
 // =============================================
 
 import React from 'react';
@@ -47,8 +47,8 @@ export default function LanguageSelector({
                 group relative flex flex-col items-center justify-center
                 p-4 rounded-2xl transition-all duration-300
                 ${isSelected
-                                    ? 'bg-white/20 ring-2 ring-white/50 scale-105'
-                                    : 'bg-white/5 hover:bg-white/10 hover:scale-105'
+                                    ? 'bg-[#E85D75]/20 ring-2 ring-[#E85D75]/50 scale-105'
+                                    : 'bg-white/5 hover:bg-[#E85D75]/10 hover:scale-105'
                                 }
               `}
                         >
@@ -58,7 +58,7 @@ export default function LanguageSelector({
                             </span>
 
                             {/* Language name */}
-                            <span className={`text-sm font-medium ${isSelected ? 'text-white' : 'text-white/70'}`}>
+                            <span className={`text-sm font-medium ${isSelected ? 'text-[#F8C8D0]' : 'text-white/70'}`}>
                                 {lang.name}
                             </span>
 
@@ -69,8 +69,8 @@ export default function LanguageSelector({
 
                             {/* Selected indicator */}
                             {isSelected && (
-                                <div className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full 
-                              flex items-center justify-center">
+                                <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#E85D75] rounded-full 
+                              flex items-center justify-center shadow-[0_0_10px_rgba(232,93,117,0.5)]">
                                     <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                                     </svg>
@@ -82,8 +82,8 @@ export default function LanguageSelector({
             </div>
 
             {selectedLanguage && (
-                <p className="text-center text-white/40 text-sm mt-6">
-                    Click "Start Assessment" to begin
+                <p className="text-center text-[#F8C8D0]/60 text-sm mt-6">
+                    Ready to prove it? 💅
                 </p>
             )}
         </div>

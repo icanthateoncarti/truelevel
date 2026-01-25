@@ -1,7 +1,7 @@
 'use client';
 
 // =============================================
-// TrueLevel - Assessment Interface Component
+// SeeMyLevel - Assessment Interface Component
 // Audio Recording + AI Evaluation
 // =============================================
 
@@ -25,13 +25,13 @@ interface AssessmentInterfaceProps {
 const MAX_RECORDING_SECONDS = 180; // 3 minutes
 const MIN_RECORDING_SECONDS = 10;
 
-// CEFR Level Colors
+// CEFR Level Colors - Rose theme gradient
 const LEVEL_COLORS: Record<CEFRLevel, { bg: string; text: string; border: string }> = {
     A1: { bg: 'bg-red-500/20', text: 'text-red-400', border: 'border-red-500/50' },
     A2: { bg: 'bg-orange-500/20', text: 'text-orange-400', border: 'border-orange-500/50' },
-    B1: { bg: 'bg-yellow-500/20', text: 'text-yellow-400', border: 'border-yellow-500/50' },
-    B2: { bg: 'bg-green-500/20', text: 'text-green-400', border: 'border-green-500/50' },
-    C1: { bg: 'bg-blue-500/20', text: 'text-blue-400', border: 'border-blue-500/50' },
+    B1: { bg: 'bg-amber-500/20', text: 'text-amber-400', border: 'border-amber-500/50' },
+    B2: { bg: 'bg-[#E85D75]/20', text: 'text-[#E85D75]', border: 'border-[#E85D75]/50' },
+    C1: { bg: 'bg-[#F8C8D0]/20', text: 'text-[#F8C8D0]', border: 'border-[#F8C8D0]/50' },
     C2: { bg: 'bg-purple-500/20', text: 'text-purple-400', border: 'border-purple-500/50' },
 };
 
@@ -52,7 +52,7 @@ function TimerDisplay({ seconds, maxSeconds }: { seconds: number; maxSeconds: nu
             </div>
             <div className="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div
-                    className={`h-full transition-all duration-1000 rounded-full ${isWarning ? 'bg-red-500' : 'bg-emerald-500'}`}
+                    className={`h-full transition-all duration-1000 rounded-full ${isWarning ? 'bg-red-500' : 'bg-[#E85D75]'}`}
                     style={{ width: `${Math.min(progress, 100)}%` }}
                 />
             </div>
@@ -79,7 +79,7 @@ function ResultDisplay({ result }: { result: AIAssessmentResult }) {
                         {result.cefr_level}
                     </h2>
                     <div className="mt-4 flex items-center justify-center gap-2">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                        <div className="h-2 w-2 rounded-full bg-[#E85D75]" />
                         <span className="text-sm text-white/60">
                             {Math.round(result.confidence_score * 100)}% confidence
                         </span>
@@ -96,7 +96,7 @@ function ResultDisplay({ result }: { result: AIAssessmentResult }) {
             {/* Proof Snippet */}
             <div className="p-5 rounded-xl bg-white/5 border border-white/10">
                 <h3 className="text-sm font-medium text-white/80 mb-2">Key Evidence</h3>
-                <blockquote className="pl-4 border-l-2 border-white/30 italic text-white/60">
+                <blockquote className="pl-4 border-l-2 border-[#E85D75]/50 italic text-white/60">
                     "{result.proof_snippet}"
                 </blockquote>
             </div>
@@ -104,8 +104,8 @@ function ResultDisplay({ result }: { result: AIAssessmentResult }) {
             {/* Strengths & Weaknesses */}
             <div className="grid grid-cols-2 gap-4">
                 {result.strengths.length > 0 && (
-                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                        <h4 className="text-xs font-medium text-emerald-400 uppercase tracking-wider mb-2">Strengths</h4>
+                    <div className="p-4 rounded-xl bg-[#E85D75]/10 border border-[#E85D75]/20">
+                        <h4 className="text-xs font-medium text-[#F8C8D0] uppercase tracking-wider mb-2">Strengths</h4>
                         <ul className="space-y-1">
                             {result.strengths.map((s, i) => (
                                 <li key={i} className="text-sm text-white/70">• {s}</li>
@@ -114,8 +114,8 @@ function ResultDisplay({ result }: { result: AIAssessmentResult }) {
                     </div>
                 )}
                 {result.weaknesses.length > 0 && (
-                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
-                        <h4 className="text-xs font-medium text-red-400 uppercase tracking-wider mb-2">Weaknesses</h4>
+                    <div className="p-4 rounded-xl bg-[#2D1F24]/50 border border-[#2D1F24]">
+                        <h4 className="text-xs font-medium text-white/60 uppercase tracking-wider mb-2">To Improve</h4>
                         <ul className="space-y-1">
                             {result.weaknesses.map((w, i) => (
                                 <li key={i} className="text-sm text-white/70">• {w}</li>
@@ -323,7 +323,7 @@ export default function AssessmentInterface({
                     {state === 'idle' && 'Speak naturally for 1-3 minutes. Be yourself.'}
                     {state === 'recording' && 'Recording... Speak clearly and naturally.'}
                     {state === 'processing' && 'Analyzing your speech...'}
-                    {state === 'complete' && 'Assessment complete!'}
+                    {state === 'complete' && 'Assessment complete! 💅'}
                     {state === 'error' && 'Something went wrong'}
                 </p>
             </div>
@@ -335,12 +335,12 @@ export default function AssessmentInterface({
                     <div className="flex flex-col items-center gap-8">
                         <button
                             onClick={startRecording}
-                            className="group relative w-40 h-40 rounded-full bg-gradient-to-br from-red-500 to-red-600 
-                         hover:from-red-400 hover:to-red-500 transition-all duration-300
-                         shadow-[0_0_60px_rgba(239,68,68,0.3)] hover:shadow-[0_0_80px_rgba(239,68,68,0.5)]
+                            className="group relative w-40 h-40 rounded-full bg-gradient-to-br from-[#E85D75] to-[#D64A62] 
+                         hover:from-[#F06A82] hover:to-[#E85D75] transition-all duration-300
+                         shadow-[0_0_60px_rgba(232,93,117,0.3)] hover:shadow-[0_0_80px_rgba(232,93,117,0.5)]
                          hover:scale-105 active:scale-95"
                         >
-                            <div className="absolute inset-2 rounded-full bg-gradient-to-br from-red-400/20 to-transparent" />
+                            <div className="absolute inset-2 rounded-full bg-gradient-to-br from-[#F8C8D0]/20 to-transparent" />
                             <Mic className="w-16 h-16 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
                              group-hover:scale-110 transition-transform" />
                         </button>
@@ -354,12 +354,12 @@ export default function AssessmentInterface({
                         {/* Animated Recording Button */}
                         <button
                             onClick={stopRecording}
-                            className="group relative w-40 h-40 rounded-full bg-gradient-to-br from-red-500 to-red-600
-                         shadow-[0_0_60px_rgba(239,68,68,0.4)] animate-pulse"
+                            className="group relative w-40 h-40 rounded-full bg-gradient-to-br from-[#E85D75] to-[#D64A62]
+                         shadow-[0_0_60px_rgba(232,93,117,0.4)] animate-pulse"
                         >
                             {/* Pulsing rings */}
-                            <div className="absolute inset-0 rounded-full border-4 border-red-400/50 animate-ping" />
-                            <div className="absolute -inset-4 rounded-full border-2 border-red-400/30 animate-pulse" />
+                            <div className="absolute inset-0 rounded-full border-4 border-[#E85D75]/50 animate-ping" />
+                            <div className="absolute -inset-4 rounded-full border-2 border-[#E85D75]/30 animate-pulse" />
 
                             <Square className="w-12 h-12 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                         </button>
@@ -375,12 +375,12 @@ export default function AssessmentInterface({
                     <div className="flex flex-col items-center gap-6">
                         <div className="relative w-32 h-32 flex items-center justify-center">
                             <div className="absolute inset-0 rounded-full border-4 border-white/10" />
-                            <div className="absolute inset-0 rounded-full border-4 border-t-emerald-500 animate-spin" />
-                            <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+                            <div className="absolute inset-0 rounded-full border-4 border-t-[#E85D75] animate-spin" />
+                            <Loader2 className="w-12 h-12 text-[#E85D75] animate-spin" />
                         </div>
                         <div className="text-center">
                             <p className="text-white font-medium">Analyzing your speech...</p>
-                            <p className="text-white/40 text-sm mt-1">Our AI Cambridge examiner is evaluating your level</p>
+                            <p className="text-white/40 text-sm mt-1">Our AI is evaluating your level</p>
                         </div>
                     </div>
                 )}
@@ -402,20 +402,20 @@ export default function AssessmentInterface({
                             <button
                                 onClick={() => {
                                     // Save to localStorage for now (would use Supabase with auth)
-                                    const savedBadges = JSON.parse(localStorage.getItem('truelevel_badges') || '{}');
+                                    const savedBadges = JSON.parse(localStorage.getItem('seemylevel_badges') || '{}');
                                     savedBadges[languageCode] = {
                                         level: result.cefr_level,
                                         confidence: result.confidence_score,
                                         date: new Date().toISOString(),
                                         language: languageName,
                                     };
-                                    localStorage.setItem('truelevel_badges', JSON.stringify(savedBadges));
+                                    localStorage.setItem('seemylevel_badges', JSON.stringify(savedBadges));
                                     // Redirect to profile
                                     window.location.href = '/profile';
                                 }}
-                                className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600
-                         hover:from-emerald-400 hover:to-emerald-500 text-white font-semibold transition-all
-                         shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                                className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#E85D75] to-[#D64A62]
+                         hover:from-[#F06A82] hover:to-[#E85D75] text-white font-semibold transition-all
+                         shadow-[0_0_20px_rgba(232,93,117,0.3)]"
                             >
                                 <CheckCircle2 className="w-4 h-4" />
                                 Save to Profile
@@ -460,7 +460,7 @@ export default function AssessmentInterface({
                                     placeholder="Write in your target language..."
                                     className="w-full h-32 px-4 py-3 bg-white/5 border border-white/10 rounded-xl
                            text-white placeholder:text-white/30 resize-none focus:outline-none
-                           focus:border-white/30 transition-colors"
+                           focus:border-[#E85D75]/50 transition-colors"
                                     onKeyDown={async (e) => {
                                         if (e.key === 'Enter' && e.metaKey) {
                                             const text = (e.target as HTMLTextAreaElement).value;
