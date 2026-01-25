@@ -33,11 +33,11 @@ export async function generateMetadata({ params }: PageProps) {
     const language = LANGUAGES[lang];
 
     if (!language) {
-        return { title: 'Language Not Found | TrueLevel' };
+        return { title: 'Language Not Found | SeeMyLevel' };
     }
 
     return {
-        title: `${language.name} Assessment | TrueLevel`,
+        title: `${language.name} Assessment | SeeMyLevel`,
         description: `Test your ${language.name} proficiency with our AI-powered CEFR assessment. Get your true level in 3 minutes.`,
     };
 }
@@ -54,7 +54,7 @@ export default async function AssessmentPage({ params }: PageProps) {
                     <p className="text-white/50 mb-8">The requested language is not available.</p>
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300"
+                        className="inline-flex items-center gap-2 text-[#e85d75] hover:text-[#F8C8D0]"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Home
@@ -77,12 +77,28 @@ export default async function AssessmentPage({ params }: PageProps) {
                         <span>Back</span>
                     </Link>
 
-                    <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 
-                          flex items-center justify-center">
-                            <span className="text-xs font-bold text-white">T</span>
-                        </div>
-                        <span className="text-lg font-bold text-white">TrueLevel</span>
+                    {/* SeeMyLevel Logo - Per Brand Guidelines */}
+                    <div className="flex items-center gap-4">
+                        <svg width="42" height="39" viewBox="0 0 56 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="barGradientAssess" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stopColor="#e85d75" />
+                                    <stop offset="100%" stopColor="#c94158" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="0" y="36" width="12" height="16" rx="3" ry="3" fill="url(#barGradientAssess)" opacity="0.4" />
+                            <rect x="16" y="24" width="12" height="28" rx="3" ry="3" fill="url(#barGradientAssess)" opacity="0.6" />
+                            <rect x="32" y="12" width="12" height="40" rx="3" ry="3" fill="url(#barGradientAssess)" opacity="0.8" />
+                            <rect x="48" y="0" width="12" height="52" rx="3" ry="3" fill="url(#barGradientAssess)" opacity="1" />
+                        </svg>
+                        <span
+                            className="text-lg font-extrabold"
+                            style={{ fontFamily: 'Syne, sans-serif', letterSpacing: '-1px' }}
+                        >
+                            <span className="text-[#fafafa]">See</span>
+                            <span className="text-[#e85d75]">My</span>
+                            <span className="text-[#fafafa]">Level</span>
+                        </span>
                     </div>
                 </nav>
             </header>
