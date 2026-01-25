@@ -5,22 +5,37 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
-// SeeMyLevel Logo Component
+// SeeMyLevel Logo Component - Per Brand Guidelines
 function Logo() {
     return (
-        <div className="flex items-center gap-3">
-            {/* Ascending bars icon */}
-            <svg width="40" height="35" viewBox="0 0 32 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0" y="18" width="6" height="10" rx="2" fill="#F8C8D0" />
-                <rect x="9" y="12" width="6" height="16" rx="2" fill="#E85D75" opacity="0.7" />
-                <rect x="18" y="6" width="6" height="22" rx="2" fill="#E85D75" opacity="0.85" />
-                <rect x="27" y="0" width="6" height="28" rx="2" fill="#E85D75" />
+        <div className="flex items-center gap-4">
+            {/* Ascending bars icon with gradient and progressive opacity */}
+            <svg
+                width={56}
+                height={52}
+                viewBox="0 0 56 52"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <defs>
+                    <linearGradient id="barGradientLogin" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#e85d75" />
+                        <stop offset="100%" stopColor="#c94158" />
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="36" width="12" height="16" rx="3" ry="3" fill="url(#barGradientLogin)" opacity="0.4" />
+                <rect x="16" y="24" width="12" height="28" rx="3" ry="3" fill="url(#barGradientLogin)" opacity="0.6" />
+                <rect x="32" y="12" width="12" height="40" rx="3" ry="3" fill="url(#barGradientLogin)" opacity="0.8" />
+                <rect x="48" y="0" width="12" height="52" rx="3" ry="3" fill="url(#barGradientLogin)" opacity="1" />
             </svg>
-            {/* Brand text */}
-            <span className="text-2xl font-bold tracking-tight">
-                <span className="text-white">See</span>
-                <span className="text-[#E85D75] italic">My</span>
-                <span className="text-white">Level</span>
+            {/* Brand text - Syne 800, NO italic */}
+            <span
+                className="text-2xl font-extrabold"
+                style={{ fontFamily: 'Syne, sans-serif', letterSpacing: '-1px' }}
+            >
+                <span className="text-[#fafafa]">See</span>
+                <span className="text-[#e85d75]">My</span>
+                <span className="text-[#fafafa]">Level</span>
             </span>
         </div>
     );

@@ -38,10 +38,13 @@ export default function HomePage() {
                         <span className="text-sm text-[#F8C8D0]">Prove your level, for real</span>
                     </div>
 
-                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-                        See{' '}
-                        <span className="text-[#E85D75] italic">My</span>
-                        {' '}Level
+                    <h1
+                        className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight"
+                        style={{ fontFamily: 'Syne, sans-serif', letterSpacing: '-1px' }}
+                    >
+                        <span className="text-[#fafafa]">See</span>
+                        <span className="text-[#e85d75]">My</span>
+                        <span className="text-[#fafafa]">Level</span>
                     </h1>
 
                     <p className="text-xl text-white/50 max-w-xl mx-auto mb-4">
